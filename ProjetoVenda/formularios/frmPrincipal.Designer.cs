@@ -32,6 +32,7 @@
             btnCadProduto = new Button();
             label1 = new Label();
             panel1 = new Panel();
+            btnRelatorio = new Button();
             btnCadVenda = new Button();
             btnPerfil = new Button();
             btnSair = new Button();
@@ -52,7 +53,7 @@
             btnCadFuncionario.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnCadFuncionario.ForeColor = SystemColors.ActiveCaptionText;
             btnCadFuncionario.Image = Properties.Resources.adicionar_usuario__1_;
-            btnCadFuncionario.Location = new Point(22, 133);
+            btnCadFuncionario.Location = new Point(22, 331);
             btnCadFuncionario.Name = "btnCadFuncionario";
             btnCadFuncionario.Size = new Size(157, 85);
             btnCadFuncionario.TabIndex = 0;
@@ -71,7 +72,7 @@
             btnCadProduto.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnCadProduto.Image = Properties.Resources.mais_vendidos;
             btnCadProduto.ImageAlign = ContentAlignment.TopCenter;
-            btnCadProduto.Location = new Point(22, 259);
+            btnCadProduto.Location = new Point(22, 122);
             btnCadProduto.Name = "btnCadProduto";
             btnCadProduto.Size = new Size(157, 75);
             btnCadProduto.TabIndex = 1;
@@ -99,6 +100,7 @@
             // 
             panel1.BackColor = Color.Silver;
             panel1.BorderStyle = BorderStyle.Fixed3D;
+            panel1.Controls.Add(btnRelatorio);
             panel1.Controls.Add(btnCadVenda);
             panel1.Controls.Add(btnPerfil);
             panel1.Controls.Add(btnSair);
@@ -111,6 +113,25 @@
             panel1.Size = new Size(204, 961);
             panel1.TabIndex = 2;
             // 
+            // btnRelatorio
+            // 
+            btnRelatorio.BackColor = Color.White;
+            btnRelatorio.BackgroundImageLayout = ImageLayout.Stretch;
+            btnRelatorio.FlatAppearance.MouseDownBackColor = Color.Silver;
+            btnRelatorio.FlatAppearance.MouseOverBackColor = Color.Silver;
+            btnRelatorio.FlatStyle = FlatStyle.Flat;
+            btnRelatorio.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnRelatorio.ForeColor = SystemColors.ActiveCaptionText;
+            btnRelatorio.Image = Properties.Resources.relatorio;
+            btnRelatorio.Location = new Point(22, 436);
+            btnRelatorio.Name = "btnRelatorio";
+            btnRelatorio.Size = new Size(157, 96);
+            btnRelatorio.TabIndex = 5;
+            btnRelatorio.Text = "Relatórios";
+            btnRelatorio.TextImageRelation = TextImageRelation.ImageAboveText;
+            btnRelatorio.UseVisualStyleBackColor = false;
+            btnRelatorio.Click += btnRelatorio_Click;
+            // 
             // btnCadVenda
             // 
             btnCadVenda.BackColor = Color.White;
@@ -119,9 +140,9 @@
             btnCadVenda.FlatStyle = FlatStyle.Flat;
             btnCadVenda.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnCadVenda.Image = Properties.Resources.compras;
-            btnCadVenda.Location = new Point(28, 352);
+            btnCadVenda.Location = new Point(22, 231);
             btnCadVenda.Name = "btnCadVenda";
-            btnCadVenda.Size = new Size(151, 73);
+            btnCadVenda.Size = new Size(157, 73);
             btnCadVenda.TabIndex = 4;
             btnCadVenda.Text = "Cadastrar Venda";
             btnCadVenda.TextImageRelation = TextImageRelation.ImageAboveText;
@@ -201,6 +222,7 @@
             Name = "frmPrincipal";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Menu Principal";
+            Load += frmPrincipal_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             panel2.ResumeLayout(false);
@@ -219,5 +241,6 @@
         private Button btnPerfil;
         private Button btnCadVenda;
         private Label lblTitulo;
+        private Button btnRelatorio;
     }
 }

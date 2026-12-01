@@ -31,10 +31,10 @@ namespace ProjetoVenda
             //Application.Run(new frmLogin());
             //Relatorio relatorio = new Relatorio();
             //relatorio.salvarPdf();
-            VendaControle vendaControle = new VendaControle();
-            List<Venda> lista = vendaControle.listarVendaMes(11, 2026);
-            var documento = relatorio.gerarRelatorioMensal(lista);
-            relatorio.salvarPdf(documento);
+            //VendaControle vendaControle = new VendaControle();
+            //List<Venda> lista = vendaControle.listarVendaMes(10, 2026);
+            //var documento = relatorio.gerarRelatorioMensal(lista);
+            //relatorio.salvarPdf(documento);
 
 
             while (true) 

@@ -7,6 +7,11 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using System.Diagnostics;
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
+using QuestPDF.Infrastructure;
+using ProjetoVenda.formularios;
 
 namespace ProjetoVenda.formulario
 {
@@ -29,6 +34,7 @@ namespace ProjetoVenda.formulario
             if (!adm)
             {
                 this.btnCadFuncionario.Visible = false;
+                this.btnRelatorio.Visible = false;
             }
         }
         private void exibirFormulario(Form formulario)
@@ -91,5 +97,49 @@ namespace ProjetoVenda.formulario
         {
 
         }
+
+        private void btnRelatorio_Click(object sender, EventArgs e)
+        {
+            frmRelatorio frm = new frmRelatorio();
+            exibirFormulario(frm);
+        }
+
+private void GerarArquivoPdf(string caminho, int mes, int ano)
+        {
+            // Configuração obrigatória da licença Community do QuestPDF
+            QuestPDF.Settings.License = LicenseType.Community;
+
+            Document.Create(container =>
+            {
+                container.Page(page =>
+                {
+                    page.Size(PageSizes.A4);
+                    page.Margin(2, Unit.Centimetre);
+                    page.DefaultTextStyle(x => x.FontSize(12));
+
+                    page.Header()
+                        .Text($"Relatório Mensal - Referência: {mes:00}/{ano}")
+                        .SemiBold().FontSize(18).FontColor(Colors.Blue.Medium);
+
+                    page.Content()
+                        .PaddingVertical(1, Unit.Centimetre)
+                        .Column(col =>
+                        {
+                            col.Item().Text("Aqui você deve listar os dados filtrados do seu banco de dados.");
+                            col.Item().Text($"Filtro aplicado -> Mês: {mes} | Ano: {ano}");
+                        });
+
+                    page.Footer()
+                        .AlignCenter()
+                        .Text(x =>
+                        {
+                            x.Span("Página ");
+                            x.CurrentPageNumber();
+                        });
+                });
+            })
+            .GeneratePdf(caminho);
+        }
     }
+    
 }
