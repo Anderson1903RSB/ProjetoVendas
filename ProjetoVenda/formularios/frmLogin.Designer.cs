@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmLogin));
             txtUsuario = new TextBox();
             txtSenha = new TextBox();
             btnEntrar = new Button();
@@ -127,6 +128,7 @@
             Controls.Add(txtSenha);
             Controls.Add(txtUsuario);
             ForeColor = SystemColors.ActiveCaptionText;
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "frmLogin";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Tela Login";

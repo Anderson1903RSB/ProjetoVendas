@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmPrincipal));
             btnCadFuncionario = new Button();
             btnCadProduto = new Button();
             label1 = new Label();
@@ -196,7 +197,7 @@
             lblTitulo.Name = "lblTitulo";
             lblTitulo.Size = new Size(980, 109);
             lblTitulo.TabIndex = 0;
-            lblTitulo.Text = "Título da Tela";
+            lblTitulo.Text = "Home";
             lblTitulo.TextAlign = ContentAlignment.MiddleCenter;
             lblTitulo.Click += lblTitulo_Click;
             // 
@@ -218,6 +219,7 @@
             Controls.Add(painelPrincipal);
             Controls.Add(panel2);
             Controls.Add(panel1);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             MinimumSize = new Size(1200, 1000);
             Name = "frmPrincipal";
             StartPosition = FormStartPosition.CenterScreen;

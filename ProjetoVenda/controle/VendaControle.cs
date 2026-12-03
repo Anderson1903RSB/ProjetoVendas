@@ -40,7 +40,7 @@ namespace ProjetoVenda.controle
 
         public List<Venda> listarVendaMes(int mes, int ano)
         {
-            if (mes > 12 || mes <1)
+            if (mes > 12 || mes <1 || ano < 0)
             {
                 throw new Exception("Mês inválido!");
             }
